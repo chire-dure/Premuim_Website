@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Valence Atelier Design System Tokens */
+    --color-charcoal: #24211D;
+    --color-charcoal-deep: #1A1815;
+    --color-charcoal-muted: #2C2722;
+    --color-ivory: #F7F4EE;
+    --color-ivory-surface: #FAF7F2;
+    --color-champagne-gold: #C5A869;
+    --color-champagne-gold-hover: #B39454;
+    --color-champagne-cream: #E9DFCC;
+    --color-deep-olive: #455348;
+    --color-warm-grey: #5E584F;
+    --color-ink-body: #4A453E;
+    --color-ink-muted: #59534A;
+    --color-ink-light-muted: #D4CBBF;
+    --color-border-card: #DDD4C5;
+    --color-border-hairline: #E5D8C3;
+    --color-border-subtle: rgba(197, 168, 105, 0.22);
+    --shadow-atelier: 0 20px 50px rgba(36, 33, 29, 0.14);
+    --shadow-charcoal-modal: 0 20px 50px rgba(36, 33, 29, 0.42);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    color: var(--color-charcoal);
+    background-color: var(--color-ivory);
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* Scroll Offset for fixed navigation header */
+html {
+  scroll-padding-top: 84px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Tabular & Slashed-Zero Numerals for Reference Codes and Indices */
+.font-mono,
+.tabular-slashed {
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+/* GPU-Composited Entrance, Staggered Hero & Route Transition Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-pageEnter {
+  animation: pageEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: heroRise 540ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--hero-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+/* Scroll-triggered GPU reveal (compositor-only opacity + translate3d) */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 480ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 480ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.reveal-item[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Editorial Quote Typography */
+.editorial-quote {
+  hanging-punctuation: first last;
+}
+
+/* Multi-Stop Eased Scrims Tinted to Charcoal (#24211D) */
+.scrim-charcoal-bottom {
+  background-image: linear-gradient(
+    to top,
+    rgba(36, 33, 29, 0.86) 0%,
+    rgba(36, 33, 29, 0.58) 28%,
+    rgba(36, 33, 29, 0.22) 56%,
+    rgba(36, 33, 29, 0) 100%
+  );
+}
+
+.scrim-charcoal-soft {
+  background-image: linear-gradient(
+    to top,
+    rgba(36, 33, 29, 0.72) 0%,
+    rgba(36, 33, 29, 0.42) 30%,
+    rgba(36, 33, 29, 0.14) 60%,
+    rgba(36, 33, 29, 0) 100%
+  );
+}
+
+/* -------------------------------------------------------------
+   VALENCE ATELIER — CALACATTA MARBLE, ALABASTER & FILM GRAIN
+   Restrained architectural surfaces without synthetic radial glows
+   ------------------------------------------------------------- */
+
+/* 1. Subtle Film-Grain Texture Overlay */
+.film-grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-repeat: repeat;
+  opacity: 0.032;
+}
+
+.film-grain-dark {
+  opacity: 0.045;
+}
+
+/* 2. Global Calacatta Gold Marble Canvas (Body & Main Ground) */
+body,
+.bg-ivory-gold-dust,
+.bg-calacatta-marble {
+  background-color: var(--color-ivory);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(247, 244, 238, 0.64) 0%,
+      rgba(247, 244, 238, 0.72) 100%
+    ),
+    url('/assets/calacatta-gold-marble.jpg');
+  background-size: auto, 850px auto;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Dedicated Deep Charcoal Sections (High Contrast Architectural Anchors) */
+section#operatory,
+section#suites,
+section#booking,
+.bg-charcoal-dark {
+  background-color: var(--color-charcoal) !important;
+  background-image: linear-gradient(
+    145deg,
+    #24211D 0%,
+    #1F1C18 52%,
+    #27231E 100%
+  );
+  color: var(--color-ivory);
+}
+
+/* Ensure all ivory sections allow the Calacatta Gold marble canvas to be fully visible */
+.bg-ivory-gold-dust section:not(#suites):not(#booking):not(#operatory),
+.bg-ivory-gold-dust main > section:not(#suites):not(#booking):not(#operatory),
+.bg-ivory-gold-dust .ivory-marble-surface {
+  background-color: transparent !important;
+}
+
+/* 3. Hero Section: Restrained Directional Alabaster Wash */
+.bg-alabaster-hero {
+  position: relative;
+  background-color: var(--color-ivory);
+  background-image:
+    linear-gradient(
+      115deg,
+      rgba(247, 244, 238, 0.90) 0%,
+      rgba(247, 244, 238, 0.72) 48%,
+      rgba(233, 223, 204, 0.78) 100%
+    ),
+    url('/assets/liquid-gold-alabaster.jpg');
+  background-size: cover;
+  background-position: center top;
+}
+
+/* Subtle Film-Grain Texture Layer Replacing Synthetic Radial Hero Glow */
+.gold-shimmer-hero {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-repeat: repeat;
+  opacity: 0.032;
+}
+
+/* 4. Champagne Cream Surfaces with Subtle Calacatta Marble Inlay */
+.card-marble-cream,
+.gold-dust-card {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(233, 223, 204, 0.80), rgba(233, 223, 204, 0.88)),
+    url('/assets/calacatta-gold-marble.jpg');
+  background-size: auto, 550px auto;
+  background-repeat: no-repeat, repeat;
+  opacity: 0.68;
+  border-radius: inherit;
+}
+
+/* Direct helper for Champagne Cream cards & containers */
+.bg-marble-cream {
+  background-color: var(--color-champagne-cream);
+  background-image:
+    linear-gradient(rgba(233, 223, 204, 0.74), rgba(233, 223, 204, 0.84)),
+    url('/assets/calacatta-gold-marble.jpg');
+  background-size: auto, 550px auto;
+  background-repeat: no-repeat, repeat;
+}
+
+/* 5. Section Surface Texture (Restrained Grain Instead of Radial Glows) */
+.gold-dust-section {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-repeat: repeat;
+  opacity: 0.028;
+}
+
+/* 6. Dark Charcoal Grain Layer */
+.gold-dust-dark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-repeat: repeat;
+  opacity: 0.04;
+}
+
+/* 7. Clean Backward Compatibility Aliases */
+.gold-dust-hero,
+.gold-dust-hero-tl,
+.gold-dust-hero-tr,
+.gold-dust-hero-bl,
+.gold-dust-corner,
+.gold-dust-corner-bottom,
+.gold-dust-overlay,
+.gold-dust-ribbon,
+.gold-dust-wave-bottom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Fine Gold Hairline */
+.gold-hairline {
+  border-color: rgba(197, 168, 105, 0.28);
+}
+
+/* Custom smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-charcoal);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-champagne-gold);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-champagne-gold-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-stagger,
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
